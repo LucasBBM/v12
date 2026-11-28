@@ -2046,7 +2046,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     const suffix = extension === 'mp4' ? '.mp4' : '.webm';
     try {
       return window.showSaveFilePicker({
-        suggestedName:'App-compilacao' + suffix,
+        suggestedName:'video' + suffix,
         types:[{
           description:extension === 'mp4' ? 'Vídeo MP4' : 'Vídeo WebM',
           accept:{[mime]:[suffix]}
@@ -2223,7 +2223,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
         const directory = await navigator.storage.getDirectory();
         const randomPart = Math.random().toString(36).slice(2, 9);
         const name =
-          'App-compilacao-' + Date.now() + '-' + randomPart +
+          'video-' + Date.now() + '-' + randomPart +
           '.' + extension;
         const handle = await directory.getFileHandle(
           name,
@@ -2686,7 +2686,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
         }
       } else {
         const mime = actualMime || 'video/webm';
-        const name = 'App-compilacao.' + extension;
+        const name = 'video.' + extension;
         if (typeof File === 'function') {
           file = new File(chunks, name, {
             type:mime,
@@ -2764,7 +2764,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     outputOpfsEntry = result.opfsEntry || null;
     outputObjectUrl = URL.createObjectURL(result.file);
     const name = result.file.name ||
-      ('App-compilacao.' + result.extension);
+      ('video.' + result.extension);
     const link = $('downloadLink');
     link.href = outputObjectUrl;
     link.download = name;
