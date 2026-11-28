@@ -2877,20 +2877,34 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
           formatBytes(result.bytes) +
           '). O arquivo ainda não foi salvo: use um dos botões abaixo.';
       }
+
     } catch (error) {
+      // Mantém o usuário na tela de exportação em caso de erro.
+      stopPreviewPlayback();
+      stopPlayback();
+
       if (error && error.name === 'ExportCancelledError') {
         $('exportStatus').textContent = error.message;
       } else {
         $('exportStatus').textContent =
           'Falha na exportação: ' + error.message +
-          ' Tente manter a tela ligada ou abrir o app em uma página HTTPS.';
+          ' Seus vídeos e ajustes foram preservados. ' +
+          'Você pode tentar exportar novamente.';
         console.error(error);
       }
+
+      // Não retorna à tela inicial.
+      show('previewScreen');
+
     } finally {
       video.muted = true;
       exportBusy = false;
       updateNavigationButtons();
+
+      // Garante que a tela de exportação continue visível.
+      show('previewScreen');
     }
+
   };
   $('startOver').onclick = () => {
     if (exportBusy || navigationBusy) return;
