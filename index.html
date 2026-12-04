@@ -5873,9 +5873,12 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   }
 
-  function clearEditsFromPlayhead() {
+  function clearEditsFromPlayhead(kind) {
 
+    // Cada botão atua exclusivamente sobre a etapa correspondente.
+    // Em particular, apagar rotação não deve tocar nos dados de posição.
     if (
+      (kind !== 'center' && kind !== 'rotate') ||
       loadingVideo ||
       navigationBusy ||
       restoreBusy ||
@@ -5896,34 +5899,31 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
       key => key.t < time - EPS
     );
 
-    let centerKeys = keysBefore(centerData[index]);
-    if (!centerKeys.length) {
-      centerKeys = [{t:0, v:{x:0.5, y:0.5}}];
+    if (kind === 'rotate') {
+      let rotateKeys = keysBefore(rotateData[index]);
+      if (!rotateKeys.length) {
+        rotateKeys = [{t:0, v:0}];
+      }
+      rotateData[index] = rotateKeys;
+    } else {
+      let centerKeys = keysBefore(centerData[index]);
+      if (!centerKeys.length) {
+        centerKeys = [{t:0, v:{x:0.5, y:0.5}}];
+      }
+      centerData[index] = centerKeys;
     }
 
-    let rotateKeys = keysBefore(rotateData[index]);
-    if (!rotateKeys.length) {
-      rotateKeys = [{t:0, v:0}];
-    }
+    playedSpans[kind][index] = (playedSpans[kind][index] || [])
+      .filter(span => span.s < time - EPS)
+      .map(span => ({s:span.s, e:Math.min(span.e, time)}))
+      .filter(span => span.e > span.s);
 
-    centerData[index] = centerKeys;
-    rotateData[index] = rotateKeys;
-
-    ['center', 'rotate'].forEach(kind => {
-      playedSpans[kind][index] = (playedSpans[kind][index] || [])
-        .filter(span => span.s < time - EPS)
-        .map(span => ({s:span.s, e:Math.min(span.e, time)}))
-        .filter(span => span.e > span.s);
-
-      redoStarts[kind][index] = null;
-    });
+    redoStarts[kind][index] = null;
 
     invalidateCompilation();
 
-    renderPlayed('center');
-    renderPlayed('rotate');
-    refreshCenterFrame();
-    refreshRotateFrame();
+    renderPlayed(kind);
+    refreshByKind(kind);
 
     scheduleProgressSave(0);
   }
@@ -6107,9 +6107,9 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   $('rotateDelete').onclick = () => deleteCurrentVideo('rotate');
 
-  $('centerClearFrom').onclick = clearEditsFromPlayhead;
+  $('centerClearFrom').onclick = () => clearEditsFromPlayhead('center');
 
-  $('rotateClearFrom').onclick = clearEditsFromPlayhead;
+  $('rotateClearFrom').onclick = () => clearEditsFromPlayhead('rotate');
 
   $('centerPrev').onclick = () => {
 
