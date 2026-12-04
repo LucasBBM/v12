@@ -523,15 +523,12 @@ canvas{
 }
 
 .film-played{
-
   position:absolute;
-
   top:0;
-
   bottom:0;
-
-  background:repeating-linear-gradient(-45deg,#1d6f52 0 8px,#155339 8px 16px)
-
+  background:linear-gradient(180deg,#dfe3e5 0%,#aeb5b9 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 7px rgba(223,227,229,.12);
+  transition:width .12s linear;
 }
 
 .film-frames{
@@ -614,7 +611,7 @@ input[type=range]{
 
   display:grid;
 
-  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
 
   gap:5px;
 
@@ -738,41 +735,6 @@ input[type=range]{
 
 .status:empty{display:none!important}
 
-.persistence-notice{
-
-  margin:0 0 14px;
-
-  padding:9px 12px;
-
-  border:1px solid var(--line);
-
-  border-left:2px solid #858d92;
-
-  background:#0a0c0e;
-
-  color:#aeb5b9;
-
-  font:11px/1.5 ui-monospace,monospace
-
-}
-
-.persistence-notice:empty{display:none}
-
-.persistence-notice[data-state="error"]{
-
-  border-left-color:#b7a5a5;
-
-  color:#e0cccc
-
-}
-
-.persistence-notice[data-state="saved"]{
-
-  border-left-color:#c5d0c8;
-
-  color:#c5d0c8
-
-}
 
 .note{margin:12px 0;padding-left:12px;border-left:1px solid #454d52}
 
@@ -946,7 +908,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   .toolbar:not(.navigation-toolbar){
 
-    grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-template-columns:repeat(5,minmax(0,1fr));
 
     gap:3px
 
@@ -989,20 +951,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 <body>
 
 <main>
-
-  <div
-
-    id="persistenceNotice"
-
-    class="persistence-notice"
-
-    role="status"
-
-    aria-live="polite"
-
-  ></div>
-
-  <section id="importScreen" class="screen active">
+<section id="importScreen" class="screen active">
 
     <h1>Importação</h1>
 
@@ -1132,11 +1081,11 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       </button>
 
-      <button id="centerRestart" class="tool-btn" type="button">
+      <button id="centerDelete" class="tool-btn" type="button">
 
-        <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
 
-        <span class="tool-label">Resetar</span>
+        <span class="tool-label">Excluir</span>
 
       </button>
 
@@ -1145,14 +1094,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
 
         <span class="tool-label">Reproduzir</span>
-
-      </button>
-
-      <button id="centerDelete" class="tool-btn" type="button">
-
-        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
-
-        <span class="tool-label">Excluir</span>
 
       </button>
 
@@ -1308,11 +1249,11 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       </button>
 
-      <button id="rotateRestart" class="tool-btn" type="button">
+      <button id="rotateDelete" class="tool-btn" type="button">
 
-        <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
 
-        <span class="tool-label">Resetar</span>
+        <span class="tool-label">Excluir</span>
 
       </button>
 
@@ -1321,14 +1262,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
 
         <span class="tool-label">Reproduzir</span>
-
-      </button>
-
-      <button id="rotateDelete" class="tool-btn" type="button">
-
-        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
-
-        <span class="tool-label">Excluir</span>
 
       </button>
 
@@ -1688,16 +1621,8 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  function setPersistenceNotice(message, state = 'info') {
-
-    const notice = $('persistenceNotice');
-
-    if (!notice) return;
-
-    notice.textContent = message || '';
-
-    notice.dataset.state = state;
-
+  function setPersistenceNotice() {
+    // Notificações de salvamento/restauração não são exibidas na interface.
   }
 
   function persistenceErrorText(error) {
@@ -4070,8 +3995,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     $('centerNext').disabled = busy || noFiles;
 
-    $('centerRestart').disabled = busy || noFiles;
-
     $('centerPlay').disabled = busy || noFiles;
 
     $('centerDelete').disabled = busy || noFiles;
@@ -4085,8 +4008,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     $('rotatePrev').disabled = busy || noFiles;
 
     $('rotateNext').disabled = busy || noFiles;
-
-    $('rotateRestart').disabled = busy || noFiles;
 
     $('rotatePlay').disabled = busy || noFiles;
 
@@ -4112,7 +4033,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       'centerNext',
 
-      centerAtLast ? 'check_circle' : 'skip_next',
+      'skip_next',
 
       centerAtLast ? 'Concluir' : 'Próximo'
 
@@ -4122,7 +4043,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       'rotateNext',
 
-      rotateAtLast ? 'check_circle' : 'skip_next',
+      'skip_next',
 
       rotateAtLast ? 'Concluir' : 'Próximo'
 
@@ -4154,17 +4075,37 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     const ratio = duration ? clamp(current / duration, 0, 1) : 0;
 
-    strip.querySelector('.film-playhead').style.left =
+    // Evita escrever no DOM em todos os frames quando o valor visível
+    // ainda não mudou. O canvas continua sendo atualizado normalmente.
+    const playhead = strip.querySelector('.film-playhead');
+    const left = (Math.round(ratio * 1000) / 10) + '%';
+    if (playhead && playhead.dataset.backcamLeft !== left) {
 
-      (ratio * 100) + '%';
+      playhead.style.left = left;
+      playhead.dataset.backcamLeft = left;
 
-    strip.setAttribute('aria-valuemax', String(Math.round(duration)));
+    }
 
-    strip.setAttribute('aria-valuenow', String(Math.round(current)));
+    const maxValue = String(Math.round(duration));
+    const currentValue = String(Math.round(current));
+    if (strip.getAttribute('aria-valuemax') !== maxValue) {
 
-    $(kind === 'center' ? 'centerTime' : 'rotateTime').textContent =
+      strip.setAttribute('aria-valuemax', maxValue);
 
-      fmt(current);
+    }
+    if (strip.getAttribute('aria-valuenow') !== currentValue) {
+
+      strip.setAttribute('aria-valuenow', currentValue);
+
+    }
+
+    const timeLabel = $(kind === 'center' ? 'centerTime' : 'rotateTime');
+    const label = fmt(current);
+    if (timeLabel && timeLabel.textContent !== label) {
+
+      timeLabel.textContent = label;
+
+    }
 
   }
 
@@ -4372,6 +4313,27 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   }
 
+  function canvasToObjectUrl(canvas, quality = 0.6) {
+
+    return new Promise((resolve, reject) => {
+
+      canvas.toBlob(blob => {
+
+        if (!blob) {
+
+          reject(new Error('Não foi possível gerar uma miniatura.'));
+          return;
+
+        }
+
+        resolve(URL.createObjectURL(blob));
+
+      }, 'image/jpeg', quality);
+
+    });
+
+  }
+
   async function buildThumbnails(url) {
 
     thumbVideo.pause();
@@ -4412,7 +4374,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         ctx.drawImage(thumbVideo, 0, 0, canvas.width, canvas.height);
 
-        frames.push(canvas.toDataURL('image/jpeg', 0.6));
+        frames.push(await canvasToObjectUrl(canvas, 0.6));
 
       } catch (_) {
 
@@ -4474,11 +4436,29 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   }
 
+  function releaseThumbnailUrls(data) {
+
+    if (!data || !Array.isArray(data.frames)) return;
+
+    data.frames.forEach(src => {
+
+      if (typeof src === 'string' && src.startsWith('blob:')) {
+
+        URL.revokeObjectURL(src);
+
+      }
+
+    });
+
+  }
+
   function forgetThumbnails(url) {
 
     if (!url) return;
 
     thumbJobs.delete(url);
+
+    releaseThumbnailUrls(thumbData.get(url));
 
     thumbData.delete(url);
 
@@ -4487,6 +4467,8 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
   function clearThumbnailCache() {
 
     thumbJobs.clear();
+
+    thumbData.forEach(releaseThumbnailUrls);
 
     thumbData.clear();
 
@@ -4584,17 +4566,31 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     drawFit(rctx, rotateCanvas, angle, point);
 
-    $('angleReadout').textContent = Math.round(angle) + '°';
+    const angleLabel = Math.round(angle) + '°';
+    const angleReadout = $('angleReadout');
+    if (angleReadout.textContent !== angleLabel) {
 
-    $('rotateDial').style.setProperty('--dial-angle', angle + 'deg');
+      angleReadout.textContent = angleLabel;
 
-    $('rotateDial').setAttribute(
+    }
 
-      'aria-valuenow',
+    // O dial só precisa acompanhar a precisão visual, não cada fração
+    // minúscula produzida pelo relógio de reprodução.
+    const dialAngle = (Math.round(angle * 10) / 10) + 'deg';
+    const rotateDial = $('rotateDial');
+    if (rotateDial.dataset.backcamAngle !== dialAngle) {
 
-      String(Math.round(angle))
+      rotateDial.style.setProperty('--dial-angle', dialAngle);
+      rotateDial.dataset.backcamAngle = dialAngle;
 
-    );
+    }
+
+    const angleValue = String(Math.round(angle));
+    if (rotateDial.getAttribute('aria-valuenow') !== angleValue) {
+
+      rotateDial.setAttribute('aria-valuenow', angleValue);
+
+    }
 
     updateStrip('rotate', time);
 
@@ -5748,10 +5744,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     }
 
-    cancelCountdown();
-
-    mode = kind;
-
     if (video.ended) {
 
       try {
@@ -5772,31 +5764,10 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     }
 
-    try {
-
-      await video.play();
-
-      playing = true;
-
-      playSpanStart = video.currentTime || 0;
-
-      lastPlaybackProgressSave = Date.now();
-
-      if (kind === 'center') {
-
-        setToolButton('centerPlay', 'pause', 'Pausar');
-
-      } else {
-
-        setToolButton('rotatePlay', 'pause', 'Pausar');
-
-      }
-
-      loop();
-
-    } catch (_) {}
+    await countdownAndPlay(kind);
 
   }
+
 
   async function resetSelectedEdits(kind) {
 
@@ -6131,10 +6102,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
   $('centerPlay').onclick = () => toggleStagePlayback('center');
 
   $('rotatePlay').onclick = () => toggleStagePlayback('rotate');
-
-  $('centerRestart').onclick = () => resetSelectedEdits('center');
-
-  $('rotateRestart').onclick = () => resetSelectedEdits('rotate');
 
   $('centerDelete').onclick = () => deleteCurrentVideo('center');
 
@@ -7889,6 +7856,9 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
       }
 
       let completedSeconds = 0;
+      let lastProgressWidth = '';
+      let lastProgressText = '';
+      let lastProgressDuration = '';
 
       function updateProgress(index, mirrored, time) {
 
@@ -7910,17 +7880,37 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
           : 0;
 
-        $('exportProgress').style.width = percent + '%';
+        // A exportação desenha a cada frame, mas a barra e os textos
+        // não precisam receber alterações redundantes em todos eles.
+        const progressWidth = (Math.round(percent * 10) / 10) + '%';
+        const progressBar = $('exportProgress');
+        if (progressWidth !== lastProgressWidth) {
 
-        $('previewTime').textContent =
+          progressBar.style.width = progressWidth;
+          lastProgressWidth = progressWidth;
 
+        }
+
+        const progressText =
           `${fmt(absolute)} / ${fmt(totalSeconds)} · ` +
-
           `Vídeo ${index + 1} ` +
-
           `${mirrored ? 'espelhado' : 'original'}`;
+        const previewTime = $('previewTime');
+        if (progressText !== lastProgressText) {
 
-        $('previewDuration').textContent = fmt(totalSeconds);
+          previewTime.textContent = progressText;
+          lastProgressText = progressText;
+
+        }
+
+        const durationText = fmt(totalSeconds);
+        const previewDuration = $('previewDuration');
+        if (durationText !== lastProgressDuration) {
+
+          previewDuration.textContent = durationText;
+          lastProgressDuration = durationText;
+
+        }
 
       }
 
