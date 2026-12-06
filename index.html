@@ -175,8 +175,7 @@ h1{display:none}
 .drop .symbol{font-size:27px;line-height:1;color:#cdd1d3}
 
 .drop strong{font-size:15px;letter-spacing:.08em;text-transform:uppercase}
-
-.drop p,.note,.instruction{color:var(--muted);font-size:12px}
+.drop p,.note{color:var(--muted);font-size:12px}
 
 .drop p{margin:0 0 8px}
 
@@ -507,27 +506,21 @@ canvas{
 }
 
 .film-track{
-
   position:relative;
-
-  height:16px;
-
+  height:28px;
   overflow:hidden;
-
-  border:1px solid #3a4146;
-
-  border-radius:8px 8px 2px 2px;
-
-  background:#23282b
-
+  border:2px solid #f4f5f5;
+  border-radius:0;
+  padding:2px;
+  background:#000;
 }
 
 .film-played{
   position:absolute;
-  top:0;
-  bottom:0;
-  background:linear-gradient(180deg,#dfe3e5 0%,#aeb5b9 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 7px rgba(223,227,229,.12);
+  top:2px;
+  bottom:2px;
+  background:#fff;
+  box-shadow:none;
   transition:width .12s linear;
 }
 
@@ -737,25 +730,6 @@ input[type=range]{
 
 
 .note{margin:12px 0;padding-left:12px;border-left:1px solid #454d52}
-
-.instruction{
-
-  margin:18px 0;
-
-  padding:20px;
-
-  border:1px solid var(--line);
-
-  background:linear-gradient(120deg,#101316,#080a0b);
-
-  font-size:13px;
-
-  line-height:1.8;
-
-  color:#c0c6c9
-
-}
-
 .dial{
 
   display:flex;
@@ -823,29 +797,20 @@ input[type=range]{
 .dial span{font:25px ui-monospace,monospace;color:#f1f3f4;z-index:1}
 
 .progress{
-
-  height:5px;
-
-  border:1px solid #424a4f;
-
+  height:28px;
+  border:2px solid #f4f5f5;
+  padding:2px;
+  border-radius:0;
   overflow:hidden;
-
   margin:12px 0;
-
-  background:#090b0d
-
+  background:#000;
 }
 
 .progress>div{
-
   height:100%;
-
   width:0;
-
-  background:#e1e4e5;
-
-  transition:width .15s
-
+  background:#fff;
+  transition:width .15s;
 }
 
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -1118,40 +1083,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     <div id="centerStatus" class="status" role="status"></div>
 
   </section>
-
-  <section id="instructionScreen" class="screen">
-
-    <h1>Orientação</h1>
-
-    <div class="instruction">
-
-      Mantenha, sinteticamente e suprimindo do detalhes que exigissem alterações bruscas e que durassem pouco tempo, a linha dos ombros alinhada com a horizontal e o ombro esquerdo à esquerda e o ombro direito à direita.
-
-    </div>
-
-    <div class="toolbar navigation-toolbar" role="toolbar" aria-label="Navegação das instruções">
-
-      <button id="instructionPrev" class="tool-btn" type="button">
-
-        <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
-
-        <span class="tool-label">Anterior</span>
-
-      </button>
-
-      <button id="instructionNext" class="tool-btn" type="button">
-
-        <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
-
-        <span class="tool-label">Próximo</span>
-
-      </button>
-
-    </div>
-
-  </section>
-
-  <section id="rotateScreen" class="screen">
+<section id="rotateScreen" class="screen">
 
     <h1>Rotação</h1>
 
@@ -1406,8 +1338,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     'importScreen',
 
     'centerScreen',
-
-    'instructionScreen',
 
     'rotateScreen',
 
@@ -2859,14 +2789,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       mode = 'center';
 
-    } else if (activeScreen === 'instructionScreen') {
-
-      centerIndex = clampSavedIndex(centerIndex, files.length);
-
-      stageIndex = centerIndex;
-
-      mode = 'center';
-
     } else if (activeScreen === 'rotateScreen') {
 
       rotateIndex = clampSavedIndex(rotateIndex, files.length);
@@ -2902,12 +2824,6 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
       if (activeScreen === 'centerScreen') {
 
         await loadAt(centerIndex, 'center');
-
-      } else if (activeScreen === 'instructionScreen') {
-
-        await loadAt(centerIndex, 'center');
-
-        show('instructionScreen');
 
       } else if (activeScreen === 'rotateScreen') {
 
@@ -4000,12 +3916,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     $('centerDelete').disabled = busy || noFiles;
 
     $('centerClearFrom').disabled = busy || noFiles;
-
-    $('instructionPrev').disabled = busy || noFiles;
-
-    $('instructionNext').disabled = busy || noFiles;
-
-    $('rotatePrev').disabled = busy || noFiles;
+$('rotatePrev').disabled = busy || noFiles;
 
     $('rotateNext').disabled = busy || noFiles;
 
@@ -6143,94 +6054,27 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
   };
 
-  $('centerNext').onclick = () => {
+  $('centerNext').onclick = async () => {
 
     if (
-
       loadingVideo ||
-
       navigationBusy ||
-
       restoreBusy ||
-
       exportBusy ||
-
       !files.length
-
     ) {
-
       return;
-
     }
 
     if (centerIndex + 1 < files.length) {
-
       navigateTo(centerIndex + 1, 'center');
-
       return;
-
-    }
-
-    cancelCountdown();
-
-    stopPlayback();
-
-    show('instructionScreen');
-
-  };
-
-  $('instructionPrev').onclick = () => {
-
-    if (
-
-      loadingVideo ||
-
-      navigationBusy ||
-
-      restoreBusy ||
-
-      exportBusy ||
-
-      !files.length
-
-    ) {
-
-      return;
-
-    }
-
-    show('centerScreen');
-
-    navigateTo(centerIndex, 'center');
-
-  };
-
-  $('instructionNext').onclick = async () => {
-
-    if (
-
-      loadingVideo ||
-
-      navigationBusy ||
-
-      restoreBusy ||
-
-      exportBusy ||
-
-      !files.length
-
-    ) {
-
-      return;
-
     }
 
     navigationBusy = true;
-
     updateNavigationButtons();
 
     $('rotateLoadStatus').textContent =
-
       'Preparando o vídeo reenquadrado…';
 
     show('rotateScreen');
@@ -6238,43 +6082,26 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
     let loaded = false;
 
     try {
-
       const index = Math.min(rotateIndex, files.length - 1);
-
       loaded = await loadAt(index, 'rotate');
 
       if (loaded) {
-
         $('rotateLoadStatus').textContent = '';
-
       }
-
     } catch (error) {
-
       $('rotateLoadStatus').textContent = error.message;
-
       console.error(error);
-
     } finally {
-
       navigationBusy = false;
-
       updateNavigationButtons();
-
     }
 
     if (
-
       loaded &&
-
       $('rotateScreen').classList.contains('active')
-
     ) {
-
       await countdownAndPlay('rotate');
-
     }
-
   };
 
   function setRotationAngle(angle) {
@@ -6479,7 +6306,9 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       stopPlayback();
 
-      show('instructionScreen');
+      show('centerScreen');
+
+      navigateTo(centerIndex, 'center');
 
     }
 
