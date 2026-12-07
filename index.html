@@ -847,7 +847,7 @@ a.button{
 
 a.button:hover{border-color:#858d92;background:#1a1f22}
 
-#startOver{margin-top:14px}
+#startOver{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center}
 
 @media(min-width:800px){
 
@@ -909,6 +909,109 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
 }
 
+
+/* Interface iconográfica: remove rótulos visíveis e privilegia símbolos. */
+.tool-btn{
+  gap:0;
+  min-height:58px;
+  padding:10px 4px;
+}
+.tool-label{display:none!important}
+.tool-btn .material-symbols-outlined{font-size:27px}
+.tool-icon-svg{width:27px;height:27px}
+.icon-only{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:48px;
+  min-height:48px;
+  padding:8px;
+  font-size:0;
+  letter-spacing:0;
+}
+.icon-only .material-symbols-outlined{font-size:28px}
+.drop{align-items:center;text-align:center}
+.drop strong.symbol{font-size:42px;line-height:1}
+.speed-control{grid-template-columns:42px 1fr;align-items:center}
+.speed-control .speed-symbol{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  min-height:40px;
+  cursor:pointer;
+}
+.speed-control .speed-symbol svg{
+  display:block;
+  width:32px;
+  height:32px;
+  fill:none;
+  color:#e5e8e9;
+  stroke:#e5e8e9;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.pick-wide{
+  display:flex;
+  width:100%;
+  min-width:100%;
+  min-height:58px;
+  margin:8px 0 0;
+  flex:0 0 100%;
+  border-radius:2px;
+}
+.pick-wide .material-symbols-outlined{
+  font-size:30px;
+}
+.timeline-top{font-variant-numeric:tabular-nums}
+
+
+/* Tela de importação alinhada ao restante da interface */
+#importScreen .drop{
+  margin:18px 0;
+  padding:0;
+  min-height:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  gap:12px;
+  align-items:stretch;
+  text-align:center;
+}
+#importScreen .speed-control{
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  margin:0;
+}
+#importScreen .speed-control select{
+  min-height:44px;
+  border:1px solid #3a4146;
+  border-radius:2px;
+  background:#111518;
+}
+#importScreen #pickBtn{
+  width:100%;
+  min-width:100%;
+  min-height:58px;
+  margin:0;
+  border:1px solid #292f33;
+  border-radius:2px;
+  background:#0d1012;
+  color:#c7cccf;
+  box-shadow:none;
+}
+#importScreen #pickBtn:hover:not(:disabled){
+  background:#171c1f;
+  border-color:#454d52;
+  color:#e5e8e9;
+}
+#importScreen #pickBtn:active:not(:disabled){
+  background:#202629;
+}
+
 </style>
 
 </head>
@@ -922,11 +1025,16 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     <div class="drop">
 
-      <strong>Escolha vídeos do dispositivo</strong>
+      
 
       <div class="speed-control">
 
-        <label for="editSpeed">Velocidade durante a edição</label>
+        <label for="editSpeed" class="speed-symbol" aria-label="Velocidade">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+            <path d="m12 14 4-4" />
+            <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+          </svg>
+        </label>
 
         <select id="editSpeed" name="editSpeed">
 
@@ -946,7 +1054,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       </div>
 
-      <button class="primary" id="pickBtn" type="button">Selecionar vídeos</button>
+      <button class="primary icon-only pick-wide" id="pickBtn" type="button" aria-label="Selecionar vídeos" title="＋"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
 
       <input id="fileInput" type="file" accept="video/*" multiple class="hidden">
 
@@ -960,7 +1068,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
 
-        <span class="tool-label">Anterior</span>
+        
 
       </button>
 
@@ -968,7 +1076,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
 
-        <span class="tool-label">Próximo</span>
+        
 
       </button>
 
@@ -986,7 +1094,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       <div class="overlay">
 
-        <div id="centerMarker" class="marker">Centro</div>
+        <div id="centerMarker" class="marker material-symbols-outlined" aria-label="Centro">my_location</div>
 
         <div id="centerCount" class="countdown"></div>
 
@@ -1042,7 +1150,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
 
-        <span class="tool-label">Anterior</span>
+        
 
       </button>
 
@@ -1050,7 +1158,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">delete</span>
 
-        <span class="tool-label">Excluir</span>
+        
 
       </button>
 
@@ -1058,7 +1166,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
 
-        <span class="tool-label">Reproduzir</span>
+        
 
       </button>
 
@@ -1066,7 +1174,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <svg class="tool-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M26,4V44a2,2,0,0,1-4,0V4a2,2,0,0,1,4,0Zm-8,7a2,2,0,0,0,0-4H8a4,4,0,0,0-4,4V37a4,4,0,0,0,4,4H18a2,2,0,0,0,0-4H8V11ZM42,37a2,2,0,1,0,2,2A2,2,0,0,0,42,37Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,31Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,25Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,19Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,13ZM36,7a2,2,0,1,0,2,2A2,2,0,0,0,36,7ZM30,7a2,2,0,1,0,2,2A2,2,0,0,0,30,7Zm12,4a2,2,0,1,0-2-2A2,2,0,0,0,42,11ZM36,37a2,2,0,1,0,2,2A2,2,0,0,0,36,37Zm-6,0a2,2,0,1,0,2,2A2,2,0,0,0,30,37Z"/></svg>
 
-        <span class="tool-label">Apagar daqui</span>
+        
 
       </button>
 
@@ -1074,7 +1182,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
 
-        <span class="tool-label">Próximo</span>
+        
 
       </button>
 
@@ -1177,7 +1285,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
 
-        <span class="tool-label">Anterior</span>
+        
 
       </button>
 
@@ -1185,7 +1293,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">delete</span>
 
-        <span class="tool-label">Excluir</span>
+        
 
       </button>
 
@@ -1193,7 +1301,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
 
-        <span class="tool-label">Reproduzir</span>
+        
 
       </button>
 
@@ -1201,7 +1309,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <svg class="tool-icon-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M26,4V44a2,2,0,0,1-4,0V4a2,2,0,0,1,4,0Zm-8,7a2,2,0,0,0,0-4H8a4,4,0,0,0-4,4V37a4,4,0,0,0,4,4H18a2,2,0,0,0,0-4H8V11ZM42,37a2,2,0,1,0,2,2A2,2,0,0,0,42,37Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,31Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,25Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,19Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,42,13ZM36,7a2,2,0,1,0,2,2A2,2,0,0,0,36,7ZM30,7a2,2,0,1,0,2,2A2,2,0,0,0,30,7Zm12,4a2,2,0,1,0-2-2A2,2,0,0,0,42,11ZM36,37a2,2,0,1,0,2,2A2,2,0,0,0,36,37Zm-6,0a2,2,0,1,0,2,2A2,2,0,0,0,30,37Z"/></svg>
 
-        <span class="tool-label">Apagar daqui</span>
+        
 
       </button>
 
@@ -1209,7 +1317,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
 
-        <span class="tool-label">Próximo</span>
+        
 
       </button>
 
@@ -1233,9 +1341,9 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
       <div class="timeline-top">
 
-        <span id="previewTime">Pronto para reproduzir</span>
+        <span id="previewTime" class="hidden" aria-label="Estado da reprodução"></span>
 
-        <span id="previewDuration" class="hidden">Compilação</span>
+        <span id="previewDuration" class="hidden" aria-label="Duração">◷</span>
 
       </div>
 
@@ -1253,7 +1361,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
 
-        <span class="tool-label">Anterior</span>
+        
 
       </button>
 
@@ -1261,7 +1369,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
         <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
 
-        <span class="tool-label">Exportar</span>
+        
 
       </button>
 
@@ -1269,25 +1377,25 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     <div class="controls">
 
-      <button id="previewPlay" type="button">▶ Reproduzir compilação</button>
+      <button id="previewPlay" class="icon-only" type="button" aria-label="Reproduzir compilação" title="▶"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
 
     </div>
 
     <button id="shareBtn" class="primary wide hidden" type="button">
 
-      Compartilhar/salvar no dispositivo
+      <span class="material-symbols-outlined" aria-hidden="true">share</span>
 
     </button>
 
     <a id="downloadLink" class="button ghost wide hidden" href="#" download>
 
-      Baixar vídeo
+      <span class="material-symbols-outlined" aria-hidden="true">download</span>
 
     </a>
 
     <div id="exportStatus" class="status" role="status"></div>
 
-    <button class="ghost wide" id="startOver" type="button">Começar novamente</button>
+    <button class="ghost icon-only wide" id="startOver" type="button" aria-label="Começar novamente" title="↻"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span></button>
 
   </section>
 
@@ -3439,9 +3547,9 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     video.pause();
 
-    setToolButton('centerPlay', 'play_arrow', 'Reproduzir');
+    setToolButton('centerPlay', 'play_arrow', '');
 
-    setToolButton('rotatePlay', 'play_arrow', 'Reproduzir');
+    setToolButton('rotatePlay', 'play_arrow', '');
 
     scheduleProgressSave(0);
 
@@ -3505,7 +3613,7 @@ a.button:hover{border-color:#858d92;background:#1a1f22}
 
     if (resolve) resolve();
 
-    $('previewPlay').textContent = '▶ Reproduzir compilação';
+    $('previewPlay').innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>';
 
   }
 
@@ -5069,11 +5177,11 @@ $('rotatePrev').disabled = busy || noFiles;
 
       if (kind === 'center') {
 
-        setToolButton('centerPlay', 'pause', 'Pausar');
+        setToolButton('centerPlay', 'pause', '');
 
       } else {
 
-        setToolButton('rotatePlay', 'pause', 'Pausar');
+        setToolButton('rotatePlay', 'pause', '');
 
       }
 
@@ -6392,9 +6500,9 @@ $('rotatePrev').disabled = busy || noFiles;
 
     if (!wasPrepared) {
 
-      $('previewTime').textContent = 'Pronto para reproduzir';
+      $('previewTime').textContent = '●';
 
-      $('previewDuration').textContent = 'Compilação';
+      $('previewDuration').textContent = '◷';
 
       $('exportProgress').style.width = '0%';
 
@@ -6566,7 +6674,7 @@ $('rotatePrev').disabled = busy || noFiles;
 
     previewRunning = true;
 
-    $('previewPlay').textContent = 'Ⅱ Pausar';
+    $('previewPlay').innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">pause</span>';
 
     try {
 
@@ -6612,7 +6720,7 @@ $('rotatePrev').disabled = busy || noFiles;
 
       previewRaf = 0;
 
-      $('previewPlay').textContent = '▶ Reproduzir compilação';
+      $('previewPlay').innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>';
 
     }
 
